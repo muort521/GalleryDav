@@ -21,6 +21,7 @@ import io.github.libxposed.api.XposedModuleInterface;
  * 2. 在相册「设置」页注入「WebDAV 相册同步」入口，点击打开本模块的配置界面；
  * 3. 云同步探针：把 CloudSyncManager.transferFile 的实际入参打到 logcat，
  *    用于验证「方案 A 影子同步」的可行性（只读、不改任何行为）。
+ * 4. 去掉「最近删除 → 全部删除」确认框里「彻底删除 (N)」的倒计时（见 DeleteCountdownHook）。
  */
 public class GalleryDavEntry extends XposedModule {
 
@@ -158,6 +159,11 @@ public class GalleryDavEntry extends XposedModule {
             hookCount += CloudSyncProbe.install(this, loader);
         } catch (Throwable t) {
             Lg.e(TAG, "云同步探针挂载失败", t);
+        }
+        try {
+            hookCount += DeleteCountdownHook.install(this, loader);
+        } catch (Throwable t) {
+            Lg.e(TAG, "删除倒计时 hook 安装失败", t);
         }
         Lg.i(TAG, "已安装 hook 数: " + hookCount);
     }

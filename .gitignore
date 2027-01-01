@@ -34,3 +34,4 @@ signing.properties
 .DS_Store
 Thumbs.db
 *.log
+UPDATE_LOG.local.md
